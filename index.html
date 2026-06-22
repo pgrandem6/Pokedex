@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		<title>Le Pokédex</title>
+		<meta charset="UTF-8"/>
+		<meta name="author" content="Paul">
+		<meta name="keywords" content="animaux, pokémon">
+	</head>
+	
+	<body>
+	
+	<div class="titre_plus">
+		<img src="images/presentation/pokedex_txt.png" class="pokedex_txt">
+		<button id="open_form">+</button>
+		
+		<div class="imp-exp">
+			<button id="btn-exporter">Exporter les données</button>
+			<button id="btn-importer">Importer des données</button>
+			<input type="file" id="input-fichier-json" accept=".json" style="display: none;">
+		</div>
+	</div>
+	
+	<div id="form-popup" class="cache">
+		<div class="form-contenu">
+			<h3>Nouvel Élément</h3>
+			<label for="input-texte">Texte :</label>
+			<input type="text" id="input-texte" placeholder="Nom de l'animal à ajouter">
+			
+			<label for="input-image">Image (URL) :</label>
+			<input type="text" id="input-image" placeholder="emplacement de l'image">
+
+			<label for="input-nb">Numéro :</label>
+			<input type="text" id="input-nb" placeholder="Numéro de l'animal">
+
+			<label for="input-lieu">Lieu de capture :</label>
+			<input type="text" id="input-lieu">
+
+			<label for="input-remarque">Remarque (optionnel) :</label>
+			<input type="text" id="input-remarque">
+			
+			<div class="form-boutons">
+				<button id="btn-valider">Valider</button>
+				<button id="btn-annuler">Annuler</button>
+			</div>
+		</div>
+	</div>
+
+	<div id="details-popup" class="cache">
+		<div class="details-contenu">
+			<button id="btn-fermer-details">×</button>
+			<h2 id="details-titre">Nom de l'animal</h2>
+			<h4 id="details-nb">N° 000</h4>
+			<div class="details-image-container">
+				<img id="details-img" src="" alt="Photo de l'animal">
+			</div>
+			<p><strong>Lieu de capture :</strong> <span id="details-lieu"></span></p>
+			<p id="details-remarque-bloc"><strong>Remarque :</strong> <span id="details-remarque"></span></p>
+		</div>
+	</div>
+	
+	<div id="zone-conteneur">
+		<div class="bloc1">
+			<input type="image" id="img-suppr" alt="x" src="images/presentation/poubelle.png">
+			<input type="image" id="img-modif" alt="x" src="images/presentation/modification.jpg">
+		
+			<div class="bloc1-image">
+				<img src="images/animaux/larve_salamandre.jpg" alt="Photo" class="img1">
+			</div>
+			<div class="bloc1-texte">
+				<h4 class="numero">#1</h4>
+				<h3>Larve de Salamandre</h3> 
+			</div>
+		</div>
+	</div>
+	
+	<style>
+	body {
+		background-color: red;
+		margin: 0;
+		padding: 0;
+	}
+
+	.pokedex_txt {
+		display: block;
+		margin-left: auto;
+		margin-right: auto;
+		width: 440px;
+		height: 130px;
+		margin-top: 40px;
+		position: relative;
+		z-index: 1;
+	}
+
+	.bloc1 {
+		margin-top: 15px;
+		margin-bottom: 25px;
+		margin-left: 50px;	
+		width: 285px;
+		height: 300px;
+		display: flex;
+		background-color: white;
+		flex-direction: column;
+		gap: 15px;
+		position: relative; 
+	}
+
+	.img1 {
+		width: 250px;
+		height: 180px;
+		margin-top: 10px;
+		margin-left: 17px;
+	}
+
+	.bloc1-texte {
+		text-decoration: underline;
+		margin: auto;
+		margin-top: 6px;
+	}
+
+	.numero {
+		margin: auto;
+		font-size: 20px;
+	}
+
+	.titre_plus {
+		display: flex;
+		justify-content: space-between;
+	}
+
+	#open_form {
+		margin-top: 50px;
+		margin-right: 80px;	
+		width: 80px;
+		height: 80px;
+		font-size: 40px;
+	}
+		
+	.cache {
+		display: none !important;
+	}
+
+	#form-popup {
+		position: fixed;
+		top: 0; left: 0; width: 100%; height: 100%;
+		background-color: rgba(0, 0, 0, 0.5);
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		z-index: 10;
+	}
+
+	.form-contenu {
+		background-color: white;
+		padding: 20px;
+		border-radius: 8px;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		width: 300px;
+	}
+
+	#zone-conteneur {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		justify-content: flex-start;
+		margin-top: 100px;
+	}
+
+	.imp-exp {
+		margin-right: 20px;
+		margin-top: 60px;
+		display: flex;
+		justify-content: space-between;
+		gap: 10px;
+	}
+
+	#btn-importer {
+		height: 50px;
+		width: 100px;
+	}
+
+	#btn-exporter {
+		height: 50px;
+		width: 100px;
+	}
+
+	#img-suppr {
+		bottom: 5px;
+		right: 5px;
+		position: absolute;
+		width: 20px;
+		height: 24px; /* Correction : px rajouté */
+		cursor: pointer;
+	}
+
+	#img-modif {
+		bottom: 5px;
+		left: 5px;
+		position: absolute;
+		width: 20px;
+		height: 24px; /* Correction : px rajouté */
+		cursor: pointer;
+	}
+
+	.bloc1-texte h3 {
+		cursor: pointer;
+		color: #1a1a1a;
+		transition: color 0.2s;
+	}
+
+	.bloc1-texte h3:hover {
+		color: #ffcc00;
+		text-decoration: underline;
+	}
+
+	#details-popup {
+		position: fixed;
+		top: 0; left: 0; width: 100%; height: 100%;
+		background-color: rgba(0, 0, 0, 0.7);
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		z-index: 20;
+	}
+
+	.details-contenu {
+		background-color: white;
+		padding: 30px;
+		border-radius: 12px;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		width: 350px;
+		position: relative;
+		color: black;
+	}
+
+	#btn-fermer-details {
+		position: absolute;
+		top: 10px; right: 10px;
+		background: none; border: none;
+		font-size: 24px; font-weight: bold;
+		cursor: pointer; color: #555;
+	}
+
+	#btn-fermer-details:hover { color: red; }
+
+	.details-image-container img {
+		width: 100%;
+		height: auto;
+		max-height: 220px;
+		object-fit: cover;
+		border-radius: 6px;
+	}
+	</style>
+
+	<script>
+	document.addEventListener("DOMContentLoaded", () => {
+			
+		// 1. SÉLECTION DE TOUS LES ÉLÉMENTS DU DOM
+		const btnExporter = document.getElementById("btn-exporter");
+		const btnImporter = document.getElementById("btn-importer");
+		const inputFichierJson = document.getElementById("input-fichier-json");
+
+		const btnOuvrir = document.getElementById("open_form");
+		const btnAnnuler = document.getElementById("btn-annuler");
+		const btnValider = document.getElementById("btn-valider");
+		const formPopup = document.getElementById("form-popup");
+		const zoneConteneur = document.getElementById("zone-conteneur");
+		
+		const inputTexte = document.getElementById("input-texte");
+		const inputImage = document.getElementById("input-image");
+		const inputNb = document.getElementById("input-nb");
+		const inputLieu = document.getElementById("input-lieu");      
+		const inputRemarque = document.getElementById("input-remarque"); 
+
+		// ÉLÉMENTS DE LA FENÊTRE DE DÉTAILS
+		const detailsPopup = document.getElementById("details-popup");
+		const btnFermerDetails = document.getElementById("btn-fermer-details");
+		const detailsTitre = document.getElementById("details-titre");
+		const detailsNb = document.getElementById("details-nb");
+		const detailsImg = document.getElementById("details-img");
+		const detailsLieu = document.getElementById("details-lieu");
+		const detailsRemarque = document.getElementById("details-remarque");
+		const detailsRemarqueBloc = document.getElementById("details-remarque-bloc");
+
+		// VARIABLE DE CONTEXTE POUR LA MODIFICATION
+		let indexEnCoursDeModification = null;
+
+		// --- 2. INITIALISATION ET CHARGEMENT INITIAL ---
+		let listeAnimaux = JSON.parse(localStorage.getItem("pokedex_animaux")) || [];
+		
+		listeAnimaux.forEach((animal, index) => {
+			creerNouveauBlocVisuel(animal.texte, animal.image, animal.nb, animal.lieu, animal.remarque, index);
+		});
+
+		// Configuration du premier bloc fixe (La Larve)
+		const premierBloc = document.querySelector(".bloc1");
+		if (premierBloc) {
+			configurerBoutonSuppression(premierBloc, null);
+			configurerBoutonModification(premierBloc, null);
+			premierBloc.querySelector("h3").addEventListener("click", () => {
+				ouvrirFenetreDetails("Larve de Salamandre", "images/animaux/larve_salamandre.jpg", "001", "Près de Schirmeck", "Krokmou !!");
+			});
+		}
+
+		// --- 3. LOGIQUE D'EXPORTATION ---
+		btnExporter.addEventListener("click", () => {
+			const donneesBrutes = localStorage.getItem("pokedex_animaux");
+			if (!donneesBrutes || donneesBrutes === "[]") {
+				alert("Il n'y a aucune donnée à exporter !");
+				return;
+			}
+			const blob = new Blob([donneesBrutes], { type: "application/json" });
+			const urlTelechargement = URL.createObjectURL(blob);
+			const lienVirtuel = document.createElement("a");
+			lienVirtuel.href = urlTelechargement;
+			lienVirtuel.download = "sauvegarde_pokedex.json";
+			lienVirtuel.click();
+			URL.revokeObjectURL(urlTelechargement);
+		});
+
+		// --- 4. LOGIQUE D'IMPORTATION ---
+		btnImporter.addEventListener("click", () => {
+			inputFichierJson.click();
+		});
+
+		inputFichierJson.addEventListener("change", (evenement) => {
+			const fichier = evenement.target.files[0];
+			if (!fichier) return;
+
+			const lecteur = new FileReader();
+			lecteur.onload = (e) => {
+				try {
+					const contenuTexte = e.target.result;
+					const donneesImportees = JSON.parse(contenuTexte);
+					if (Array.isArray(donneesImportees)) {
+						localStorage.setItem("pokedex_animaux", contenuTexte);
+						alert("Importation réussie ! La page va s'actualiser.");
+						window.location.reload();
+					} else {
+						alert("Le fichier n'a pas le bon format.");
+					}
+				} catch (erreur) {
+					alert("Erreur lors de la lecture du fichier.");
+				}
+			};
+			lecteur.readAsText(fichier);
+		});
+
+		// --- 5. GESTION DU FORMULAIRE ---
+		btnOuvrir.addEventListener("click", () => {
+			indexEnCoursDeModification = null; 
+			formPopup.querySelector("h3").textContent = "Nouvel Élément";
+			formPopup.classList.remove("cache");
+		});
+
+		btnAnnuler.addEventListener("click", () => {
+			formPopup.classList.add("cache");
+			inputTexte.value = ""; inputImage.value = ""; inputNb.value = ""; inputLieu.value = ""; inputRemarque.value = "";
+		});
+
+		btnFermerDetails.addEventListener("click", () => {
+			detailsPopup.classList.add("cache");
+		});
+
+		// --- 6. VALIDATION (AJOUT OU MODIFICATION) ---
+		btnValider.addEventListener("click", () => {
+			const texteSaisi = inputTexte.value;
+			const urlImageSaisie = inputImage.value;
+			const animalNb = inputNb.value;
+			const lieuSaisi = inputLieu.value;
+			const remarqueSaisie = inputRemarque.value;
+
+			if (texteSaisi === "" || urlImageSaisie === "" || animalNb === "" || lieuSaisi === "") {
+				alert("Veuillez remplir au moins le Nom, l'Image, le Numéro et le Lieu !");
+				return;
+			}
+
+			if (indexEnCoursDeModification === null) {
+				// MODE : AJOUT
+				listeAnimaux.push({ 
+					texte: texteSaisi, 
+					image: urlImageSaisie, 
+					nb: animalNb, 
+					lieu: lieuSaisi, 
+					remarque: remarqueSaisie 
+				});
+			} else {
+				// MODE : MODIFICATION
+				listeAnimaux[indexEnCoursDeModification] = {
+					texte: texteSaisi,
+					image: urlImageSaisie,
+					nb: animalNb,
+					lieu: lieuSaisi,
+					remarque: remarqueSaisie
+				};
+			}
+
+			localStorage.setItem("pokedex_animaux", JSON.stringify(listeAnimaux));
+			window.location.reload();
+		});
+
+		// --- 7. FONCTION DE CRÉATION VISUELLE ---
+		function creerNouveauBlocVisuel(texte, urlImage, nb, lieu, remarque, index) {
+			const blocOriginal = document.querySelector(".bloc1");
+			if (!blocOriginal) return;
+
+			const nouveauBloc = blocOriginal.cloneNode(true);
+			const nouvelleImg = nouveauBloc.querySelector("img");
+			const nouveauTxt = nouveauBloc.querySelector("h3");
+			const nouveauNb = nouveauBloc.querySelector(".numero"); // Correction : Ciblage précis de la classe '.numero'
+
+			nouvelleImg.src = urlImage;
+			nouveauTxt.textContent = texte;
+			
+			if (nouveauNb) {
+				nouveauNb.textContent = `${nb}`;
+			}
+
+			nouveauTxt.addEventListener("click", () => {
+				ouvrirFenetreDetails(texte, urlImage, nb, lieu, remarque);
+			});
+
+			configurerBoutonSuppression(nouveauBloc, index);
+			configurerBoutonModification(nouveauBloc, index);
+			zoneConteneur.appendChild(nouveauBloc);
+		}
+
+		// --- 8. FENÊTRE DE DÉTAILS ---
+		function ouvrirFenetreDetails(texte, urlImage, nb, lieu, remarque) {
+			detailsTitre.textContent = texte;
+			detailsNb.textContent = `N° ${nb}`;
+			detailsImg.src = urlImage;
+			detailsLieu.textContent = lieu;
+
+			if (remarque && remarque.trim() !== "") {
+				detailsRemarque.textContent = remarque;
+				detailsRemarqueBloc.style.display = "block";
+			} else {
+				detailsRemarqueBloc.style.display = "none"; 
+			}
+			detailsPopup.classList.remove("cache");
+		}
+
+		// --- 9. GESTION DE LA SUPPRESSION ---
+		function configurerBoutonSuppression(carte, index) {
+			const boutonSuppr = carte.querySelector("#img-suppr");
+			if (!boutonSuppr) return;
+
+			if (index === null) {
+				boutonSuppr.style.display = "none";
+				return;
+			}
+
+			boutonSuppr.addEventListener("click", (e) => {
+				e.stopPropagation(); 
+				const nomAnimal = carte.querySelector("h3").textContent;
+				const confirmation = confirm(`Voulez-vous vraiment supprimer "${nomAnimal}" ?`);
+				
+				if (confirmation === true) {
+					listeAnimaux.splice(index, 1); 
+					localStorage.setItem("pokedex_animaux", JSON.stringify(listeAnimaux));
+					window.location.reload();
+				}
+			});
+		}
+		
+		// --- 10. GESTION DE LA MODIFICATION ---
+		function configurerBoutonModification(carte, index) {
+			const boutonModif = carte.querySelector("#img-modif");
+			if (!boutonModif) return;
+			
+			if (index === null) {
+				boutonModif.style.display = "none";
+				return;
+			}
+
+			boutonModif.addEventListener("click", (e) => {
+				e.stopPropagation(); 
+				
+				const animal = listeAnimaux[index];
+				
+				inputTexte.value = animal.texte;
+				inputImage.value = animal.image;
+				inputNb.value = animal.nb;
+				inputLieu.value = animal.lieu;
+				inputRemarque.value = animal.remarque;
+
+				formPopup.querySelector("h3").textContent = "Modifier l'Élément";
+				indexEnCoursDeModification = index;
+
+				formPopup.classList.remove("cache");
+			});
+		}
+	});
+	</script> </body>
+</html>
